@@ -64,17 +64,47 @@ img, picture {
   display: block;
 }
 
+/* Base Link Rules */
 a {
   text-decoration: none;
   color: inherit;
   transition: color var(--transition-fast);
 }
 
+/* ==========================================
+   2. HOVER & FOCUS STATES (ORDERED BY SPECIFICITY)
+   Aturan hover dikelompokkan dari yang kurang spesifik ke yang paling spesifik
+   ========================================== */
+a:hover {
+  color: var(--clr-soft-red);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem var(--clr-soft-red-glow);
+  border-radius: 0.25rem;
+}
+
+.nav-list a:hover {
+  color: var(--clr-soft-red);
+}
+
+.new-article h3 a:hover {
+  color: var(--clr-soft-orange);
+}
+
+.card-title a:hover {
+  color: var(--clr-soft-red);
+}
+
+/* ==========================================
+   3. GENERAL UTILITIES & LAYOUT
+   ========================================== */
 ul {
   list-style: none;
 }
 
-/* Accessibility: Visually Hidden */
 .sr-only {
   position: absolute;
   width: 0.0625rem;
@@ -87,20 +117,6 @@ ul {
   border: 0;
 }
 
-/* Enhanced Focus State (A11y Glow Effect) */
-a:focus-visible,
-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 0.1875rem var(--clr-soft-red-glow);
-  border-radius: 0.25rem;
-}
-
-/* General Link Hover Rule (Paling Umum) */
-a:hover {
-  color: var(--clr-soft-red);
-}
-
-/* Layout Container */
 .container {
   width: min(100%, 69.375rem);
   margin-inline: auto;
@@ -112,7 +128,7 @@ a:hover {
 }
 
 /* ==========================================
-   2. HEADER & MOBILE-FIRST NAVIGATION
+   4. HEADER & NAVIGATION
    ========================================== */
 .primary-header {
   display: flex;
@@ -142,14 +158,15 @@ a:hover {
   display: block;
 }
 
-/* Mobile Navigation Menu (Penanganan position: fixed untuk Accessibility Zoom) */
+/* Menghindari position: fixed untuk rintangan zoom pada mobile menu */
 .primary-navigation {
-  position: fixed;
-  inset-block: 0;
-  inset-inline-end: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
   width: clamp(15rem, 65vw, 20rem);
-  max-height: 100vh;
-  overflow-y: auto; /* Mencegah konten terpotong saat di-zoom */
+  min-height: 100vh;
+  overflow-y: auto;
   background-color: var(--clr-off-white);
   padding-block-start: clamp(6rem, 15vw, 8rem);
   padding-inline: var(--space-md);
@@ -174,10 +191,6 @@ a:hover {
   color: var(--clr-very-dark-blue);
 }
 
-.nav-list a:hover {
-  color: var(--clr-soft-red);
-}
-
 /* Backdrop Overlay */
 .nav-backdrop {
   display: none;
@@ -185,14 +198,15 @@ a:hover {
 
 .nav-backdrop.opened {
   display: block;
-  position: fixed;
+  position: absolute;
   inset: 0;
+  min-height: 100vh;
   background-color: var(--clr-backdrop);
   z-index: 400;
 }
 
 /* ==========================================
-   3. MAIN LAYOUT
+   5. MAIN LAYOUT & HERO SECTION
    ========================================== */
 .main-layout {
   display: grid;
@@ -201,9 +215,6 @@ a:hover {
   margin-block-end: clamp(3rem, 5vw, 5rem);
 }
 
-/* ==========================================
-   4. HERO ARTICLE SECTION
-   ========================================== */
 .hero-section {
   display: flex;
   flex-direction: column;
@@ -269,7 +280,7 @@ a:hover {
 }
 
 /* ==========================================
-   5. SIDEBAR "NEW" SECTION
+   6. SIDEBAR "NEW" SECTION
    ========================================== */
 .sidebar-new {
   background-color: var(--clr-very-dark-blue);
@@ -303,10 +314,6 @@ a:hover {
   margin-block-end: var(--space-xs);
 }
 
-.new-article h3 a:hover {
-  color: var(--clr-soft-orange);
-}
-
 .new-article p {
   color: var(--clr-grayish-blue);
   font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
@@ -314,7 +321,7 @@ a:hover {
 }
 
 /* ==========================================
-   6. TOP ARTICLES SECTION
+   7. TOP ARTICLES SECTION
    ========================================== */
 .top-articles {
   display: grid;
@@ -371,11 +378,6 @@ a:hover {
   color: var(--clr-very-dark-blue);
 }
 
-/* Spesifisitas Terurut Bertahap */
-.card-title a:hover {
-  color: var(--clr-soft-red);
-}
-
 .card-content p {
   font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
   color: var(--clr-dark-grayish-blue);
@@ -383,7 +385,7 @@ a:hover {
 }
 
 /* ==========================================
-   7. FOOTER
+   8. FOOTER
    ========================================== */
 .attribution {
   margin-block-start: auto;
@@ -398,7 +400,7 @@ a:hover {
 }
 
 /* ==========================================
-   8. MEDIA QUERIES & RESPONSIVE RULES
+   9. MEDIA QUERIES & RESPONSIVE RULES
    ========================================== */
 @media (min-width: 48em) {
   .mobile-nav-toggle {
@@ -408,7 +410,7 @@ a:hover {
   .primary-navigation {
     position: static;
     width: auto;
-    max-height: none;
+    min-height: auto;
     overflow-y: visible;
     background-color: transparent;
     padding: 0;
@@ -449,7 +451,7 @@ a:hover {
 }
 
 /* ==========================================
-   9. ACCESSIBILITY: REDUCED MOTION
+   10. ACCESSIBILITY: REDUCED MOTION
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
