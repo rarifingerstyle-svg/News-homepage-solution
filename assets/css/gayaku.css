@@ -369,12 +369,6 @@ button:focus-visible {
   font-weight: var(--fw-extra-bold);
 }
 
-.card-title a {
-  color: var(--clr-very-dark-blue);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
 .card-title a:hover,
 .card-title a:focus-visible {
   color: var(--clr-soft-red);
