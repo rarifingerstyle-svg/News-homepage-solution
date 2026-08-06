@@ -70,7 +70,7 @@ a {
   transition: color var(--transition-fast);
 }
 
-ul[role="list"] {
+ul {
   list-style: none;
 }
 
@@ -95,6 +95,11 @@ button:focus-visible {
   border-radius: 0.25rem;
 }
 
+/* General Link Hover Rule (Paling Umum) */
+a:hover {
+  color: var(--clr-soft-red);
+}
+
 /* Layout Container */
 .container {
   width: min(100%, 69.375rem);
@@ -102,7 +107,6 @@ button:focus-visible {
   padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
 
-/* Utility Class for Layered Elevation */
 .card-elevation {
   box-shadow: var(--shadow-elevation);
 }
@@ -117,7 +121,6 @@ button:focus-visible {
   padding-block: clamp(1.75rem, 4vw, 5.5rem);
 }
 
-/* Mobile Toggle Button */
 .mobile-nav-toggle {
   display: block;
   background: transparent;
@@ -139,14 +142,14 @@ button:focus-visible {
   display: block;
 }
 
-/* Mobile Navigation Menu */
+/* Mobile Navigation Menu (Penanganan position: fixed untuk Accessibility Zoom) */
 .primary-navigation {
   position: fixed;
   inset-block: 0;
   inset-inline-end: 0;
   width: clamp(15rem, 65vw, 20rem);
   max-height: 100vh;
-  overflow-y: auto; /* Memastikan menu dapat di-scroll saat zoom layar */
+  overflow-y: auto; /* Mencegah konten terpotong saat di-zoom */
   background-color: var(--clr-off-white);
   padding-block-start: clamp(6rem, 15vw, 8rem);
   padding-inline: var(--space-md);
@@ -175,7 +178,7 @@ button:focus-visible {
   color: var(--clr-soft-red);
 }
 
-/* Dark Backdrop Overlay */
+/* Backdrop Overlay */
 .nav-backdrop {
   display: none;
 }
@@ -239,7 +242,6 @@ button:focus-visible {
   gap: var(--space-md);
 }
 
-/* Interactive Bounce Button */
 .btn-primary {
   display: inline-block;
   background-color: var(--clr-soft-red);
@@ -320,7 +322,6 @@ button:focus-visible {
   gap: var(--space-lg);
 }
 
-/* Consolidated Card Styling with Elevation & Interactive Hover */
 .top-article-card {
   display: flex;
   gap: var(--space-md);
@@ -370,6 +371,7 @@ button:focus-visible {
   color: var(--clr-very-dark-blue);
 }
 
+/* Spesifisitas Terurut Bertahap */
 .card-title a:hover {
   color: var(--clr-soft-red);
 }
@@ -396,7 +398,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   8. MEDIA QUERIES & RESPONSIVE RULES (Mobile-First)
+   8. MEDIA QUERIES & RESPONSIVE RULES
    ========================================== */
 @media (min-width: 48em) {
   .mobile-nav-toggle {
@@ -447,7 +449,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   9. ACCESSIBILITY: REDUCED MOTION (Cleaned)
+   9. ACCESSIBILITY: REDUCED MOTION
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
