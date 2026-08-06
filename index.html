@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <!-- Google Fonts: Inter (400, 700, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/gayaku.css">
+  
+  <title>Frontend Mentor | News homepage</title>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="primary-header container">
+    <a href="#" class="logo-link" aria-label="Homepage W.">
+      <img src="./assets/images/logo.svg" alt="" width="65" height="40">
+    </a>
+
+    <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+      <span class="sr-only">Menu</span>
+      <img class="icon-open" src="./assets/images/icon-menu.svg" alt="" aria-hidden="true">
+      <img class="icon-close" src="./assets/images/icon-menu-close.svg" alt="" aria-hidden="true">
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation">
+      <ul role="list" class="nav-list">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">New</a></li>
+        <li><a href="#">Popular</a></li>
+        <li><a href="#">Trending</a></li>
+        <li><a href="#">Categories</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-backdrop" aria-hidden="true"></div>
+  </header>
+
+  <main class="main-layout container">
+    <!-- Main Hero Article Section -->
+    <section class="hero-section" aria-label="Featured Story">
+      <picture class="hero-image">
+        <source media="(min-width: 48em)" srcset="./assets/images/image-web-3-desktop.jpg">
+        <img src="./assets/images/image-web-3-mobile.jpg" alt="Abstract colorful geometric shapes" width="730" height="300">
+      </picture>
+
+      <div class="hero-content">
+        <h1 class="hero-title">The Bright Future of Web 3.0?</h1>
+        <div class="hero-description">
+          <p>We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people. But is it really fulfilling its promise?</p>
+          <a href="#" class="btn-primary">Read more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- "New" Sidebar Articles -->
+    <aside class="sidebar-new" aria-label="New Articles">
+      <h2 class="sidebar-title">New</h2>
+
+      <article class="new-article">
+        <h3><a href="#">Hydrogen VS Electric Cars</a></h3>
+        <p>Will hydrogen-fueled cars ever catch up to EVs?</p>
+      </article>
+
+      <article class="new-article">
+        <h3><a href="#">The Downsides of AI Artistry</a></h3>
+        <p>What are the possible adverse effects of on-demand AI image generation?</p>
+      </article>
+
+      <article class="new-article">
+        <h3><a href="#">Is VC Funding Drying Up?</a></h3>
+        <p>Private funding by VC firms is down 50% YOY. We take a look at what that means.</p>
+      </article>
+    </aside>
+
+    <!-- Top Picked Articles -->
+    <section class="top-articles" aria-label="Top Articles">
+      <article class="top-article-card">
+        <img src="./assets/images/image-retro-pcs.jpg" alt="" class="card-image" width="100" height="127">
+        <div class="card-content">
+          <span class="card-number">01</span>
+          <h3 class="card-title"><a href="#">Reviving Retro PCs</a></h3>
+          <p>What happens when old PCs are given modern upgrades?</p>
+        </div>
+      </article>
+
+      <article class="top-article-card">
+        <img src="./assets/images/image-top-laptops.jpg" alt="" class="card-image" width="100" height="127">
+        <div class="card-content">
+          <span class="card-number">02</span>
+          <h3 class="card-title"><a href="#">Top 10 Laptops of 2022</a></h3>
+          <p>Our best picks for various needs and budgets.</p>
+        </div>
+      </article>
+
+      <article class="top-article-card">
+        <img src="./assets/images/image-gaming-growth.jpg" alt="" class="card-image" width="100" height="127">
+        <div class="card-content">
+          <span class="card-number">03</span>
+          <h3 class="card-title"><a href="#">The Growth of Gaming</a></h3>
+          <p>How the pandemic has sparked fresh opportunities.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>. 
+    Coded by <a href="#">Ahmad Asrari</a>.
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.mobile-nav-toggle');
+    const primaryNav = document.querySelector('.primary-navigation');
+    const backdrop = document.querySelector('.nav-backdrop');
+
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      primaryNav.classList.toggle('opened');
+      backdrop.classList.toggle('opened');
+      document.body.classList.toggle('no-scroll');
+    });
+  </script>
+</body>
+</html>

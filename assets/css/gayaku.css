@@ -1,0 +1,449 @@
+/* ==========================================
+   1. VARIABLES & RESET
+   ========================================== */
+:root {
+  /* Colors */
+  --clr-soft-orange: hsl(35, 77%, 62%);
+  --clr-soft-red: hsl(5, 85%, 63%);
+  --clr-off-white: hsl(36, 100%, 99%);
+  --clr-grayish-blue: hsl(233, 8%, 79%);
+  --clr-dark-grayish-blue: hsl(236, 13%, 42%);
+  --clr-very-dark-blue: hsl(240, 100%, 5%);
+
+  /* Typography */
+  --ff-primary: 'Inter', sans-serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-extra-bold: 800;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease-in-out;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ff-primary);
+  font-size: clamp(0.9375rem, 0.875rem + 0.3125vw, 1rem); /* Fluid ~15px-16px */
+  font-weight: var(--fw-regular);
+  color: var(--clr-dark-grayish-blue);
+  background-color: var(--clr-off-white);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img, picture {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+ul[role="list"] {
+  list-style: none;
+}
+
+/* Accessibility: Visually Hidden */
+.sr-only {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  padding: 0;
+  margin: calc(-1 * 0.0625rem);
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus Styles for Accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 0.125rem solid var(--clr-soft-red);
+  outline-offset: 0.25rem;
+}
+
+/* Layout Container */
+.container {
+  width: min(100%, 69.375rem); /* 1110px max content width */
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ==========================================
+   2. HEADER & NAVIGATION
+   ========================================== */
+.primary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: clamp(1.75rem, 4vw, 5.5rem);
+}
+
+.nav-list {
+  display: flex;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.nav-list a:hover {
+  color: var(--clr-soft-red);
+}
+
+/* Mobile Toggle Button */
+.mobile-nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  padding: clamp(0.25rem, 0.5vw, 0.5rem);
+}
+
+.mobile-nav-toggle .icon-close {
+  display: none;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Overlay Backdrop */
+.nav-backdrop {
+  display: none;
+}
+
+/* ==========================================
+   3. MAIN GRID LAYOUT
+   ========================================== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 2.5vw, 2rem);
+  margin-block-end: clamp(3rem, 5vw, 5rem);
+}
+
+/* ==========================================
+   4. HERO ARTICLE SECTION
+   ========================================== */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 1.8rem + 2.5vw, 3.5rem);
+  font-weight: var(--fw-extra-bold);
+  color: var(--clr-very-dark-blue);
+  line-height: 1;
+}
+
+.hero-description {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2vw, 1.875rem);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--clr-soft-red);
+  color: var(--clr-off-white);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.875rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.25rem;
+  text-transform: uppercase;
+  padding-block: clamp(0.75rem, 1vw, 0.875rem);
+  padding-inline: clamp(1.75rem, 2.5vw, 2rem);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-very-dark-blue);
+}
+
+/* ==========================================
+   5. SIDEBAR "NEW" SECTION
+   ========================================== */
+.sidebar-new {
+  background-color: var(--clr-very-dark-blue);
+  padding: clamp(1.25rem, 2vw, 2rem) clamp(1rem, 1.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  color: var(--clr-soft-orange);
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+  font-weight: var(--fw-bold);
+  margin-block-end: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.new-article {
+  padding-block: clamp(1rem, 1.5vw, 1.875rem);
+}
+
+.new-article:not(:last-child) {
+  border-block-end: 0.0625rem solid var(--clr-dark-grayish-blue);
+}
+
+.new-article h3 {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  font-weight: var(--fw-bold);
+  color: var(--clr-off-white);
+  margin-block-end: clamp(0.375rem, 0.5vw, 0.5rem);
+}
+
+.new-article h3 a:hover {
+  color: var(--clr-soft-orange);
+}
+
+.new-article p {
+  color: var(--clr-grayish-blue);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   6. TOP ARTICLES SECTION
+   ========================================== */
+.top-articles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 2vw, 2rem);
+}
+
+.top-article-card {
+  display: flex;
+  gap: clamp(1rem, 1.5vw, 1.5rem);
+  align-items: center;
+}
+
+.card-image {
+  width: clamp(5rem, 4.5rem + 1.5vw, 6.25rem);
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.5vw, 0.5rem);
+}
+
+.card-number {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+  font-weight: var(--fw-bold);
+  color: var(--clr-soft-red);
+  line-height: 1;
+}
+
+.card-title {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+  font-weight: var(--fw-extra-bold);
+  color: var(--clr-very-dark-blue);
+}
+
+.card-title a:hover {
+  color: var(--clr-soft-red);
+}
+
+.card-content p {
+  font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
+  color: var(--clr-dark-grayish-blue);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   7. FOOTER
+   ========================================== */
+.attribution {
+  margin-block-start: auto;
+  padding-block: clamp(1rem, 1.5vw, 1.5rem);
+  font-size: clamp(0.6875rem, 0.65rem + 0.2vw, 0.75rem);
+  text-align: center;
+}
+
+.attribution a {
+  color: var(--clr-soft-red);
+  font-weight: var(--fw-bold);
+}
+
+/* ==========================================
+   8. MEDIA QUERIES & RESPONSIVE RULES
+   ========================================== */
+
+/* Mobile Navigation (Layar kecil < 48em / 768px) */
+@media (max-width: 47.9375em) {
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .primary-navigation {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: clamp(15rem, 65vw, 20rem);
+    background-color: var(--clr-off-white);
+    padding-block-start: clamp(8rem, 20vw, 10rem);
+    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+    z-index: 500;
+    transform: translateX(100%);
+    transition: transform var(--transition-fast);
+  }
+
+  .primary-navigation.opened {
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .nav-list a {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+    font-weight: var(--fw-bold);
+    color: var(--clr-very-dark-blue);
+  }
+
+  /* Dark Overlay Mobile */
+  .nav-backdrop.opened {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 400;
+  }
+}
+
+/* Desktop Layout (Layar >= 48em / 768px) */
+@media (min-width: 48em) {
+  .main-layout {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-section {
+    grid-column: span 2;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sidebar-new {
+    grid-column: span 1;
+  }
+
+  .top-articles {
+    grid-column: span 3;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Bayangan yang sangat natural dan halus */
+.card-elevation {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.04);
+}
+/* Efek kartu terangkat saat di-hover */
+.top-article-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.top-article-card:hover {
+  transform: translateY(-4px); /* Mengangkat elemen sedikit ke atas */
+  box-shadow: 
+    0 12px 20px -5px rgba(0, 0, 0, 0.08),
+    0 4px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* Efek Tombol yang Membal (Interactive Button) */
+.btn-primary {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(241, 94, 82, 0.35); /* Shadow berwarna sesuai tombol */
+}
+
+.btn-primary:active {
+  transform: translateY(0); /* Efek saat ditekan */
+}
+/* Container gambar */
+.hero-image,
+.card-image {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Efek zoom gambar saat hover */
+.top-article-card .card-image {
+  transition: transform 0.4s ease;
+}
+
+.top-article-card:hover .card-image {
+  transform: scale(1.05); /* Memperbesar gambar sedikit */
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(241, 94, 82, 0.4);
+  border-radius: 4px;
+}
+.sidebar-new {
+  /* Tambahkan sedikit aksen garis di bagian atas */
+  border-top: 4px solid var(--clr-soft-orange);
+  border-radius: 8px;
+  /* Bayangan lembut untuk mengangkat seluruh sidebar */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
