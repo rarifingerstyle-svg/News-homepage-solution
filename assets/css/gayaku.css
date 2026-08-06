@@ -384,10 +384,6 @@ button:focus-visible {
   text-align: center;
 }
 
-.attribution a {
-  color: var(--clr-soft-red);
-  font-weight: var(--fw-bold);
-}
 
 /* ==========================================
    9. MEDIA QUERIES & RESPONSIVE RULES
