@@ -367,14 +367,18 @@ button:focus-visible {
 .card-title {
   font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
   font-weight: var(--fw-extra-bold);
-  color: var(--clr-very-dark-blue);
 }
 
-/* Diletakkan berurutan di area Card Title */
-.card-title a:hover {
+.card-title a {
+  color: var(--clr-very-dark-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.card-title a:hover,
+.card-title a:focus-visible {
   color: var(--clr-soft-red);
 }
-
 .card-content p {
   font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
   color: var(--clr-dark-grayish-blue);
