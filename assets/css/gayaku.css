@@ -369,9 +369,8 @@ button:focus-visible {
   font-weight: var(--fw-extra-bold);
 }
 
-.card-title a:hover,
-.card-title a:focus-visible {
-  color: var(--clr-soft-red);
+.card-title a {
+  color: var(--clr-very-dark-blue);
 }
 .card-content p {
   font-size: clamp(0.8125rem, 0.75rem + 0.3125vw, 0.9375rem);
