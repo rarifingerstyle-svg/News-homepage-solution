@@ -68,7 +68,9 @@ ul {
   list-style: none;
 }
 
-/* Global Link Base & Global Hover */
+/* ==========================================
+   2. BASE LINK & HOVER (LEAST SPECIFIC)
+   ========================================== */
 a {
   text-decoration: none;
   color: inherit;
@@ -87,7 +89,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   2. UTILITIES & LAYOUT CONTAINERS
+   3. UTILITIES & CONTAINER LAYOUT
    ========================================== */
 .sr-only {
   position: absolute;
@@ -112,7 +114,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   3. HEADER & NAVIGATION
+   4. HEADER & NAVIGATION
    ========================================== */
 .primary-header {
   display: flex;
@@ -168,14 +170,12 @@ button:focus-visible {
   gap: var(--space-md);
 }
 
-/* Base Selector .nav-list a (0,1,1) */
 .nav-list a {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
   font-weight: var(--fw-bold);
   color: var(--clr-very-dark-blue);
 }
 
-/* Pseudo-class Hover .nav-list a:hover (0,2,1) */
 .nav-list a:hover {
   color: var(--clr-soft-red);
 }
@@ -194,7 +194,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   4. MAIN LAYOUT & HERO SECTION
+   5. MAIN LAYOUT & HERO SECTION
    ========================================== */
 .main-layout {
   display: grid;
@@ -268,7 +268,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   5. SIDEBAR "NEW" SECTION
+   6. SIDEBAR "NEW" SECTION
    ========================================== */
 .sidebar-new {
   background-color: var(--clr-very-dark-blue);
@@ -302,7 +302,6 @@ button:focus-visible {
   margin-block-end: var(--space-xs);
 }
 
-/* Base Link di H3 & Hover Pseudo-class (Urut Spesifisitas) */
 .new-article h3 a:hover {
   color: var(--clr-soft-orange);
 }
@@ -314,7 +313,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   6. TOP ARTICLES SECTION
+   7. TOP ARTICLES SECTION
    ========================================== */
 .top-articles {
   display: grid;
@@ -371,7 +370,7 @@ button:focus-visible {
   color: var(--clr-very-dark-blue);
 }
 
-/* Base Link Card Title & Hover Pseudo-class */
+/* Diletakkan berurutan di area Card Title */
 .card-title a:hover {
   color: var(--clr-soft-red);
 }
@@ -383,7 +382,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   7. FOOTER
+   8. FOOTER
    ========================================== */
 .attribution {
   margin-block-start: auto;
@@ -398,7 +397,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   8. MEDIA QUERIES & RESPONSIVE RULES
+   9. MEDIA QUERIES & RESPONSIVE RULES
    ========================================== */
 @media (min-width: 48em) {
   .mobile-nav-toggle {
@@ -449,7 +448,7 @@ button:focus-visible {
 }
 
 /* ==========================================
-   9. ACCESSIBILITY: REDUCED MOTION
+   10. ACCESSIBILITY: REDUCED MOTION
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
