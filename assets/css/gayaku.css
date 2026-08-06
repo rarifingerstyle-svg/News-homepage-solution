@@ -5,10 +5,13 @@
   /* Colors */
   --clr-soft-orange: hsl(35, 77%, 62%);
   --clr-soft-red: hsl(5, 85%, 63%);
+  --clr-soft-red-glow: rgba(241, 94, 82, 0.35);
   --clr-off-white: hsl(36, 100%, 99%);
   --clr-grayish-blue: hsl(233, 8%, 79%);
   --clr-dark-grayish-blue: hsl(236, 13%, 42%);
   --clr-very-dark-blue: hsl(240, 100%, 5%);
+  --clr-backdrop: rgba(0, 0, 0, 0.5);
+  --clr-card-bg: hsl(0, 0%, 100%);
 
   /* Typography */
   --ff-primary: 'Inter', sans-serif;
@@ -16,8 +19,22 @@
   --fw-bold: 700;
   --fw-extra-bold: 800;
 
+  /* Spacing Variables */
+  --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-sm: clamp(0.75rem, 1vw, 1rem);
+  --space-md: clamp(1rem, 1.5vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 2vw, 2rem);
+  --space-xl: clamp(2rem, 4vw, 4rem);
+
   /* Transitions */
   --transition-fast: 0.2s ease-in-out;
+  --transition-medium: 0.3s ease-in-out;
+
+  /* Dynamic & Natural Shadows */
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.02), 0 0.25rem 0.5rem rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 0.75rem 1.25rem -0.3125rem rgba(0, 0, 0, 0.08), 0 0.25rem 0.375rem -0.125rem rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 1.25rem 1.5625rem -0.3125rem rgba(0, 0, 0, 0.1);
+  --shadow-elevation: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.02), 0 0.5rem 1rem rgba(0, 0, 0, 0.04), 0 1rem 2rem rgba(0, 0, 0, 0.04);
 }
 
 *, *::before, *::after {
@@ -28,7 +45,7 @@
 
 body {
   font-family: var(--ff-primary);
-  font-size: clamp(0.9375rem, 0.875rem + 0.3125vw, 1rem); /* Fluid ~15px-16px */
+  font-size: clamp(0.9375rem, 0.875rem + 0.3125vw, 1rem);
   font-weight: var(--fw-regular);
   color: var(--clr-dark-grayish-blue);
   background-color: var(--clr-off-white);
@@ -70,22 +87,28 @@ ul[role="list"] {
   border: 0;
 }
 
-/* Focus Styles for Accessibility */
+/* Enhanced Focus State (A11y Glow Effect) */
 a:focus-visible,
 button:focus-visible {
-  outline: 0.125rem solid var(--clr-soft-red);
-  outline-offset: 0.25rem;
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem var(--clr-soft-red-glow);
+  border-radius: 0.25rem;
 }
 
 /* Layout Container */
 .container {
-  width: min(100%, 69.375rem); /* 1110px max content width */
+  width: min(100%, 69.375rem);
   margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
 
+/* Utility Class for Layered Elevation */
+.card-elevation {
+  box-shadow: var(--shadow-elevation);
+}
+
 /* ==========================================
-   2. HEADER & NAVIGATION
+   2. HEADER & MOBILE-FIRST NAVIGATION
    ========================================== */
 .primary-header {
   display: flex;
@@ -94,23 +117,14 @@ button:focus-visible {
   padding-block: clamp(1.75rem, 4vw, 5.5rem);
 }
 
-.nav-list {
-  display: flex;
-  gap: clamp(1.5rem, 2.5vw, 2.5rem);
-}
-
-.nav-list a:hover {
-  color: var(--clr-soft-red);
-}
-
 /* Mobile Toggle Button */
 .mobile-nav-toggle {
-  display: none;
+  display: block;
   background: transparent;
   border: none;
   cursor: pointer;
   z-index: 1000;
-  padding: clamp(0.25rem, 0.5vw, 0.5rem);
+  padding: var(--space-xs);
 }
 
 .mobile-nav-toggle .icon-close {
@@ -125,18 +139,62 @@ button:focus-visible {
   display: block;
 }
 
-/* Overlay Backdrop */
+/* Mobile Navigation Menu */
+.primary-navigation {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: clamp(15rem, 65vw, 20rem);
+  max-height: 100vh;
+  overflow-y: auto; /* Memastikan menu dapat di-scroll saat zoom layar */
+  background-color: var(--clr-off-white);
+  padding-block-start: clamp(6rem, 15vw, 8rem);
+  padding-inline: var(--space-md);
+  z-index: 500;
+  transform: translateX(100%);
+  transition: transform var(--transition-medium);
+}
+
+.primary-navigation.opened {
+  transform: translateX(0);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.nav-list a {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  font-weight: var(--fw-bold);
+  color: var(--clr-very-dark-blue);
+}
+
+.nav-list a:hover {
+  color: var(--clr-soft-red);
+}
+
+/* Dark Backdrop Overlay */
 .nav-backdrop {
   display: none;
 }
 
+.nav-backdrop.opened {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background-color: var(--clr-backdrop);
+  z-index: 400;
+}
+
 /* ==========================================
-   3. MAIN GRID LAYOUT
+   3. MAIN LAYOUT
    ========================================== */
 .main-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 2.5vw, 2rem);
+  gap: var(--space-xl) var(--space-lg);
   margin-block-end: clamp(3rem, 5vw, 5rem);
 }
 
@@ -146,7 +204,12 @@ button:focus-visible {
 .hero-section {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 2vw, 1.75rem);
+  gap: var(--space-md);
+}
+
+.hero-image {
+  overflow: hidden;
+  border-radius: 0.5rem;
 }
 
 .hero-image img {
@@ -158,7 +221,7 @@ button:focus-visible {
 .hero-content {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: var(--space-md);
 }
 
 .hero-title {
@@ -173,9 +236,10 @@ button:focus-visible {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: clamp(1.25rem, 2vw, 1.875rem);
+  gap: var(--space-md);
 }
 
+/* Interactive Bounce Button */
 .btn-primary {
   display: inline-block;
   background-color: var(--clr-soft-red);
@@ -187,12 +251,19 @@ button:focus-visible {
   padding-block: clamp(0.75rem, 1vw, 0.875rem);
   padding-inline: clamp(1.75rem, 2.5vw, 2rem);
   border: none;
+  border-radius: 0.25rem;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-primary:hover {
   background-color: var(--clr-very-dark-blue);
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.5rem 0.9375rem var(--clr-soft-red-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 /* ==========================================
@@ -200,20 +271,23 @@ button:focus-visible {
    ========================================== */
 .sidebar-new {
   background-color: var(--clr-very-dark-blue);
-  padding: clamp(1.25rem, 2vw, 2rem) clamp(1rem, 1.5vw, 1.5rem);
+  padding: var(--space-lg) var(--space-md);
   display: flex;
   flex-direction: column;
+  border-top: 0.25rem solid var(--clr-soft-orange);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
 }
 
 .sidebar-title {
   color: var(--clr-soft-orange);
   font-size: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
   font-weight: var(--fw-bold);
-  margin-block-end: clamp(1rem, 1.5vw, 1.25rem);
+  margin-block-end: var(--space-sm);
 }
 
 .new-article {
-  padding-block: clamp(1rem, 1.5vw, 1.875rem);
+  padding-block: var(--space-md);
 }
 
 .new-article:not(:last-child) {
@@ -224,7 +298,7 @@ button:focus-visible {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
   font-weight: var(--fw-bold);
   color: var(--clr-off-white);
-  margin-block-end: clamp(0.375rem, 0.5vw, 0.5rem);
+  margin-block-end: var(--space-xs);
 }
 
 .new-article h3 a:hover {
@@ -243,13 +317,24 @@ button:focus-visible {
 .top-articles {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 2vw, 2rem);
+  gap: var(--space-lg);
 }
 
+/* Consolidated Card Styling with Elevation & Interactive Hover */
 .top-article-card {
   display: flex;
-  gap: clamp(1rem, 1.5vw, 1.5rem);
+  gap: var(--space-md);
   align-items: center;
+  padding: var(--space-sm);
+  background-color: var(--clr-card-bg);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.top-article-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: var(--shadow-md);
 }
 
 .card-image {
@@ -257,12 +342,19 @@ button:focus-visible {
   height: auto;
   object-fit: cover;
   flex-shrink: 0;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  transition: transform var(--transition-medium);
+}
+
+.top-article-card:hover .card-image {
+  transform: scale(1.05);
 }
 
 .card-content {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.25rem, 0.5vw, 0.5rem);
+  gap: var(--space-xs);
 }
 
 .card-number {
@@ -293,7 +385,7 @@ button:focus-visible {
    ========================================== */
 .attribution {
   margin-block-start: auto;
-  padding-block: clamp(1rem, 1.5vw, 1.5rem);
+  padding-block: var(--space-md);
   font-size: clamp(0.6875rem, 0.65rem + 0.2vw, 0.75rem);
   text-align: center;
 }
@@ -304,55 +396,34 @@ button:focus-visible {
 }
 
 /* ==========================================
-   8. MEDIA QUERIES & RESPONSIVE RULES
+   8. MEDIA QUERIES & RESPONSIVE RULES (Mobile-First)
    ========================================== */
-
-/* Mobile Navigation (Layar kecil < 48em / 768px) */
-@media (max-width: 47.9375em) {
+@media (min-width: 48em) {
   .mobile-nav-toggle {
-    display: block;
+    display: none;
   }
 
   .primary-navigation {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: clamp(15rem, 65vw, 20rem);
-    background-color: var(--clr-off-white);
-    padding-block-start: clamp(8rem, 20vw, 10rem);
-    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
-    z-index: 500;
-    transform: translateX(100%);
-    transition: transform var(--transition-fast);
-  }
-
-  .primary-navigation.opened {
-    transform: translateX(0);
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow-y: visible;
+    background-color: transparent;
+    padding: 0;
+    transform: none;
   }
 
   .nav-list {
-    flex-direction: column;
-    gap: clamp(1.25rem, 2vw, 1.75rem);
+    flex-direction: row;
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
   }
 
   .nav-list a {
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
-    font-weight: var(--fw-bold);
-    color: var(--clr-very-dark-blue);
+    font-size: inherit;
+    font-weight: var(--fw-regular);
+    color: var(--clr-dark-grayish-blue);
   }
 
-  /* Dark Overlay Mobile */
-  .nav-backdrop.opened {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 400;
-  }
-}
-
-/* Desktop Layout (Layar >= 48em / 768px) */
-@media (min-width: 48em) {
   .main-layout {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -375,75 +446,13 @@ button:focus-visible {
   }
 }
 
-/* Accessibility: Reduced Motion */
+/* ==========================================
+   9. ACCESSIBILITY: REDUCED MOTION (Cleaned)
+   ========================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
-}
-/* Bayangan yang sangat natural dan halus */
-.card-elevation {
-  box-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.02),
-    0 8px 16px rgba(0, 0, 0, 0.04),
-    0 16px 32px rgba(0, 0, 0, 0.04);
-}
-/* Efek kartu terangkat saat di-hover */
-.top-article-card {
-  padding: 1rem;
-  border-radius: 8px;
-  background-color: #fff;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.top-article-card:hover {
-  transform: translateY(-4px); /* Mengangkat elemen sedikit ke atas */
-  box-shadow: 
-    0 12px 20px -5px rgba(0, 0, 0, 0.08),
-    0 4px 6px -2px rgba(0, 0, 0, 0.03);
-}
-
-/* Efek Tombol yang Membal (Interactive Button) */
-.btn-primary {
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 15px rgba(241, 94, 82, 0.35); /* Shadow berwarna sesuai tombol */
-}
-
-.btn-primary:active {
-  transform: translateY(0); /* Efek saat ditekan */
-}
-/* Container gambar */
-.hero-image,
-.card-image {
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-/* Efek zoom gambar saat hover */
-.top-article-card .card-image {
-  transition: transform 0.4s ease;
-}
-
-.top-article-card:hover .card-image {
-  transform: scale(1.05); /* Memperbesar gambar sedikit */
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(241, 94, 82, 0.4);
-  border-radius: 4px;
-}
-.sidebar-new {
-  /* Tambahkan sedikit aksen garis di bagian atas */
-  border-top: 4px solid var(--clr-soft-orange);
-  border-radius: 8px;
-  /* Bayangan lembut untuk mengangkat seluruh sidebar */
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
