@@ -64,6 +64,10 @@ img, picture {
   display: block;
 }
 
+ul {
+  list-style: none;
+}
+
 /* Base Link Rules */
 a {
   text-decoration: none;
@@ -72,13 +76,15 @@ a {
 }
 
 /* ==========================================
-   2. HOVER & FOCUS STATES (ORDERED BY SPECIFICITY)
-   Aturan hover dikelompokkan dari yang kurang spesifik ke yang paling spesifik
+   2. HOVER & FOCUS STATES (ORDERED STRICTLY BY SPECIFICITY)
    ========================================== */
+
+/* 1. Base Element Hover (Specificity: 0,1,1) */
 a:hover {
   color: var(--clr-soft-red);
 }
 
+/* 2. Focus Visible (Specificity: 0,1,1) */
 a:focus-visible,
 button:focus-visible {
   outline: none;
@@ -86,25 +92,23 @@ button:focus-visible {
   border-radius: 0.25rem;
 }
 
+/* 3. Class + Element Hover (Specificity: 0,2,1) */
 .nav-list a:hover {
   color: var(--clr-soft-red);
-}
-
-.new-article h3 a:hover {
-  color: var(--clr-soft-orange);
 }
 
 .card-title a:hover {
   color: var(--clr-soft-red);
 }
 
-/* ==========================================
-   3. GENERAL UTILITIES & LAYOUT
-   ========================================== */
-ul {
-  list-style: none;
+/* 4. Class + Tag + Element Hover (Specificity: 0,2,2) */
+.new-article h3 a:hover {
+  color: var(--clr-soft-orange);
 }
 
+/* ==========================================
+   3. UTILITIES & CONTAINER LAYOUT
+   ========================================== */
 .sr-only {
   position: absolute;
   width: 0.0625rem;
@@ -158,7 +162,6 @@ ul {
   display: block;
 }
 
-/* Menghindari position: fixed untuk rintangan zoom pada mobile menu */
 .primary-navigation {
   position: absolute;
   top: 0;
@@ -191,7 +194,6 @@ ul {
   color: var(--clr-very-dark-blue);
 }
 
-/* Backdrop Overlay */
 .nav-backdrop {
   display: none;
 }
